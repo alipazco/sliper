@@ -1,13 +1,18 @@
 export const useModalStore = defineStore('open', () => {
     const isOpenModal = ref(false)
     const card = ref([]);
+    // اسلیپرباکس‌های داخل سبد (فقط سمت سرور؛ برای باکس لازمه کاربر وارد شده باشه)
+    const boxes = ref([]);
     const syncing = ref(false)
 
     const allItem = computed(() => card?.value)
 
-    const totalAmount = computed(() => card?.value?.reduce((total, product) => {
+    // تعداد ردیف‌های سبد (آیتم‌های معمولی + هر باکس یک مورد) برای بج هدر
+    const totalCount = computed(() => (card?.value?.length ?? 0) + (boxes?.value?.length ?? 0))
+
+    const totalAmount = computed(() => (card?.value?.reduce((total, product) => {
         return total + (product.selectedPrice * product.qty)
-    }, 0))
+    }, 0) ?? 0) + (boxes?.value?.reduce((t, b) => t + (b.subtotal ?? 0), 0) ?? 0))
 
     function changeStatusModal() {
         isOpenModal.value = !isOpenModal.value
@@ -41,6 +46,34 @@ export const useModalStore = defineStore('open', () => {
 
     function _replaceFromServer(serverCart) {
         card.value = (serverCart?.items ?? []).map(_mapServerItem)
+        boxes.value = serverCart?.boxes ?? []
+    }
+
+    // افزودن اسلیپرباکس: selections = [{ box_item_id, product_color_id, product_size_id }]
+    // خطای سرور (موجودی، انتخاب ناقص) به‌صورت { ok:false, message } برمی‌گرده
+    async function addBox(boxId, selections) {
+        const { authUser } = useAuth()
+        if (!authUser.value) return { ok: false, needLogin: true, message: 'برای خرید باکس اول وارد حسابت شو' }
+        try {
+            const serverCart = await $fetch('/api/cart/add-box', {
+                method: 'POST',
+                body: { box_id: boxId, selections }
+            })
+            _replaceFromServer(serverCart)
+            return { ok: true }
+        } catch (error) {
+            const msgs = Object.values(error?.data?.data?.message ?? {}).flat()
+            return { ok: false, message: msgs[0] || 'افزودن باکس به سبد انجام نشد' }
+        }
+    }
+
+    async function removeBox(bundleKey) {
+        try {
+            const serverCart = await $fetch(`/api/cart/remove-box?bundle_key=${encodeURIComponent(bundleKey)}`, { method: 'DELETE' })
+            _replaceFromServer(serverCart)
+        } catch {
+            // ignore - سبد همون‌طور می‌مونه
+        }
     }
 
     // Loads whatever's actually in the user's server-side cart - call after
@@ -128,6 +161,7 @@ export const useModalStore = defineStore('open', () => {
 
     function clear() {
         card.value = []
+        boxes.value = []
         // best-effort - if logged in, also clears the server cart; if not,
         // the local clear above is all there is anyway
         $fetch('/api/cart/clear', { method: 'DELETE' }).catch(() => {})
@@ -189,7 +223,8 @@ export const useModalStore = defineStore('open', () => {
 
     return {
         isOpenModal, changeStatusModal,
-        allItem, totalAmount, card, syncing,
+        allItem, totalAmount, totalCount, card, boxes, syncing,
+        addBox, removeBox,
         addToCart, clear, increment, remove, dicrement,
         fetchFromServer, migrateGuestCartToServer,
     }

@@ -85,8 +85,16 @@ export default defineEventHandler(async (event) => {
 
   const urls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
     { loc: `${siteUrl}/`, changefreq: 'daily', priority: '1.0' },
-    { loc: `${siteUrl}/products`, changefreq: 'daily', priority: '0.9' }
+    { loc: `${siteUrl}/products`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${siteUrl}/boxes`, changefreq: 'daily', priority: '0.8' }
   ]
+
+  try {
+    const boxRes = await $fetch<{ data?: { boxes?: Array<{ slug?: string }> } }>(`${apiBase}/boxes`, { query: { limit: 60 } })
+    for (const box of boxRes?.data?.boxes || []) {
+      if (box?.slug) urls.push({ loc: `${siteUrl}/boxes/${encodeURIComponent(String(box.slug))}`, changefreq: 'weekly', priority: '0.7' })
+    }
+  } catch {}
 
   for (const category of categories.values()) {
     if (category.id == null) continue

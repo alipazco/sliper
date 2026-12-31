@@ -103,6 +103,7 @@ const statusMap = {
                    :alt="item.product_name" class="w-12 h-12 rounded-lg object-cover flex-shrink-0"/>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-bold truncate">{{ item.product_name }}</p>
+                <p v-if="item.box_name" class="text-[11px] text-mainColor font-bold">🎁 از {{ item.box_name }}</p>
                 <div class="flex items-center gap-2 mt-0.5">
                   <span v-if="item.color" class="flex items-center gap-1 text-xs text-gray-500">
                     <span class="w-3 h-3 rounded-full border"

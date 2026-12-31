@@ -4,6 +4,8 @@ const { public: { apiBase } } = useRuntimeConfig()
 const { data: slide }    = await useFetch(`${apiBase}/sliders`)
 const { data: stories }  = await useFetch(`${apiBase}/stories`)
 const { data: featured } = await useFetch(`${apiBase}/products/featured`, { query: { limit: 8 } })
+const { data: boxData } = await useFetch<any>(`${apiBase}/boxes`, { query: { limit: 8 } })
+const boxes = computed(() => boxData.value?.data?.boxes ?? [])
 
 const { occasion, now } = useOccasion()
 const isBf = computed(() => occasion.value?.theme === 'black-friday')
@@ -125,6 +127,7 @@ useHead({
         <u-container>
           <HomeStoryBar :stories="stories?.data ?? []"/>
           <HomeOccasionDeals v-if="isBf" :occasion="occasion" :now="now"/>
+          <HomeBoxRow :boxes="boxes"/>
           <HomeShowcaseRow v-for="row in rows" :key="row.tone" v-bind="row"/>
 
           <HomeBanner :dataBanner="bannerItemData"/>

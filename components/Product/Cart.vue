@@ -5,7 +5,9 @@ const toast = useToast()
 const store = useModalStore()
 
 const allCard    = computed(() => store?.allItem)
-const totalItems = computed(() => allCard.value?.reduce((s, i) => s + i.qty, 0) ?? 0)
+const boxes      = computed(() => store?.boxes ?? [])
+const totalItems = computed(() => (allCard.value?.reduce((s, i) => s + i.qty, 0) ?? 0) + boxes.value.length)
+const isEmpty    = computed(() => !allCard.value?.length && !boxes.value.length)
 const finalTotal = computed(() => store.totalAmount)
 
 function removeFromCart(item) {
@@ -38,7 +40,26 @@ function goToCheckout() {
 
       <!-- نمونه‌ی محصولات سبد -->
       <div class="flex flex-col h-full">
-        <ul v-if="allCard?.length" class="divide-y divide-gray-100 overflow-y-auto">
+        <ul v-if="!isEmpty" class="divide-y divide-gray-100 overflow-y-auto">
+          <li v-for="b in boxes" :key="b.bundle_key" class="flex gap-3 px-1 py-3 transition hover:bg-gray-50">
+            <img :src="b.image || '/images/preloader.png'" :alt="b.name"
+                 class="h-16 w-16 flex-shrink-0 rounded-xl border border-gray-100 object-cover"/>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-bold text-secColor">🎁 {{ b.name }}</p>
+              <p class="mt-0.5 truncate text-[11px] text-gray-400">
+                <template v-for="(it, i) in b.items" :key="it.id">{{ i ? ' + ' : '' }}{{ it.product_name }}<template v-if="it.size"> ({{ it.size }})</template></template>
+              </p>
+              <p v-if="!b.available" class="text-[11px] text-cosColor">این باکس دیگر موجود نیست</p>
+              <p v-else-if="!b.in_stock" class="text-[11px] text-cosColor">موجودی یکی از اقلام کافی نیست</p>
+              <div class="mt-1 flex items-center justify-between">
+                <span class="text-xs text-gray-400">باکس</span>
+                <span class="text-sm font-bold text-secColor">{{ numberFormat(b.subtotal) }} تومان</span>
+              </div>
+            </div>
+            <button class="mt-1 self-start text-gray-300 transition hover:text-cosColor" @click="store.removeBox(b.bundle_key)">
+              <UIcon name="i-heroicons-x-mark-20-solid" class="h-4 w-4"/>
+            </button>
+          </li>
           <li v-for="item in allCard" :key="item._key"
               class="flex gap-3 py-3 px-1 hover:bg-gray-50 transition">
 
@@ -84,7 +105,7 @@ function goToCheckout() {
       </div>
 
       <!-- فوتر: فقط جمع نهایی + دکمه‌ی رفتن به صفحه‌ی تسویه‌حساب -->
-      <template #footer v-if="allCard?.length">
+      <template #footer v-if="!isEmpty">
         <div class="flex items-center justify-between mb-3">
           <span class="text-sm text-gray-500">جمع کل</span>
           <span class="text-lg font-extrabold text-mainColor">{{ numberFormat(finalTotal) }} تومان</span>

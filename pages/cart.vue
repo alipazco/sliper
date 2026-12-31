@@ -10,7 +10,10 @@ const toast = useToast()
 const store = useModalStore()
 
 const allCard    = computed(() => store?.allItem)
-const totalItems = computed(() => allCard.value?.reduce((s, i) => s + i.qty, 0) ?? 0)
+const boxes      = computed(() => store?.boxes ?? [])
+const totalItems = computed(() => (allCard.value?.reduce((s, i) => s + i.qty, 0) ?? 0) + boxes.value.length)
+const isEmpty    = computed(() => !allCard.value?.length && !boxes.value.length)
+const boxProblem = computed(() => boxes.value.some(b => !b.available || !b.in_stock))
 
 const coupon = reactive({ code: '', percent: 0 })
 const addressId = ref(null)
@@ -64,7 +67,7 @@ function removeFromCart(item) {
     </h1>
 
     <!-- سبد خالی -->
-    <div v-if="!allCard?.length" class="flex flex-col items-center justify-center py-24 gap-4">
+    <div v-if="isEmpty" class="flex flex-col items-center justify-center py-24 gap-4">
       <img src="/images/cart-svgrepo-com.png" class="w-28 opacity-40" alt="سبد خرید خالی"/>
       <p class="text-gray-400">سبد خریدت خالیه 🥲</p>
       <nuxt-link to="/products">
@@ -77,6 +80,33 @@ function removeFromCart(item) {
 
       <!-- ستون آیتم‌ها -->
       <div class="lg:col-span-2 bg-white rounded-3xl border border-gray-100 divide-y divide-gray-100 overflow-hidden">
+        <!-- اسلیپرباکس‌ها -->
+        <div v-for="b in boxes" :key="b.bundle_key" class="flex gap-4 p-4 transition hover:bg-gray-50">
+          <img :src="b.image || '/images/preloader.png'" :alt="b.name"
+               class="h-20 w-20 flex-shrink-0 rounded-2xl border border-gray-100 object-cover md:h-24 md:w-24"/>
+          <div class="flex min-w-0 flex-1 flex-col justify-between">
+            <div>
+              <nuxt-link :to="`/boxes/${b.slug}`" class="block truncate font-bold text-secColor hover:text-mainColor">🎁 {{ b.name }}</nuxt-link>
+              <ul class="mt-1.5 space-y-1">
+                <li v-for="it in b.items" :key="it.id" class="flex items-center gap-2 text-xs text-gray-500">
+                  <span v-if="it.color_code" class="h-3.5 w-3.5 flex-shrink-0 rounded-full border border-gray-300" :style="{ background: it.color_code }"/>
+                  <span class="truncate">{{ it.product_name }}<span v-if="it.quantity > 1"> × {{ it.quantity }}</span></span>
+                  <span v-if="it.size" class="rounded-full bg-secColor px-2 py-0.5 font-bold text-mainColor">سایز {{ it.size }}</span>
+                </li>
+              </ul>
+              <p v-if="!b.available" class="mt-1 text-xs text-cosColor">این باکس دیگر موجود نیست؛ لطفاً حذفش کن.</p>
+              <p v-else-if="!b.in_stock" class="mt-1 text-xs text-cosColor">موجودی یکی از اقلام کافی نیست؛ باکس رو حذف و دوباره اضافه کن.</p>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="rounded-full bg-mainColor/20 px-3 py-0.5 text-xs font-bold text-secColor">با یک قیمت واحد</span>
+              <span class="font-bold text-secColor">{{ numberFormat(b.subtotal) }} تومان</span>
+            </div>
+          </div>
+          <button class="self-start text-gray-300 transition hover:text-cosColor" @click="store.removeBox(b.bundle_key)">
+            <UIcon name="i-heroicons-x-mark-20-solid" class="h-5 w-5"/>
+          </button>
+        </div>
+
         <div v-for="item in allCard" :key="item._key"
              class="flex gap-4 p-4 hover:bg-gray-50 transition">
 
@@ -193,6 +223,9 @@ function removeFromCart(item) {
             </li>
           </ul>
 
+          <p v-if="boxProblem" class="mt-3 rounded-xl bg-cosColor/20 p-2 text-center text-xs text-cosColor">
+            یکی از باکس‌های سبد موجود نیست؛ قبل از پرداخت حذفش کن.
+          </p>
           <CartPayment
               :coupon="coupon"
               :addressId="addressId"

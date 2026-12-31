@@ -39,6 +39,7 @@ watch(() => route.fullPath, () => {
 const menuLinks = [
   {to: '/', label: 'خونه', icon: 'material-symbols:other-houses'},
   {to: '/products', label: 'محصولاتمون', icon: 'bxs:category'},
+  {to: '/boxes', label: 'اسلیپرباکس', icon: 'material-symbols:redeem'},
   {to: '/about', label: 'دربارمون', icon: 'material-symbols:info-outline'},
   {to: '/contact', label: 'تماس با ما', icon: 'material-symbols:call-outline'},
 ]
@@ -80,6 +81,11 @@ if (props?.fixed) {
               </nuxt-link>
             </li>
             <li class="px-2">
+              <nuxt-link to="/boxes" :class="{'text-amber-400': $route.path.startsWith('/boxes')}">
+                اسلیپرباکس
+              </nuxt-link>
+            </li>
+            <li class="px-2">
               <nuxt-link to="/about" :class="{'text-amber-400': $route.path==='/about'}">
                 دربارمون
               </nuxt-link>
@@ -103,7 +109,7 @@ if (props?.fixed) {
 
             <UButton class="rounded-full mx-1" icon="material-symbols:shopping-cart" aria-label="سبد خرید" @click="store?.changeStatusModal()"
                      color="yellow">
-              <UChip :text="store?.allItem?.length" v-if="store?.allItem?.length" size="lg" :ui="{background:'bg-secColor' ,}">
+              <UChip :text="store?.totalCount" v-if="store?.totalCount" size="lg" :ui="{background:'bg-secColor' ,}">
               </UChip>
             </UButton>
           </div>
@@ -149,8 +155,8 @@ if (props?.fixed) {
                 @click="menuOpen = false; store?.changeStatusModal()">
           <UIcon name="material-symbols:shopping-cart" class="h-5 w-5"/>
           سبد خرید
-          <span v-if="store?.allItem?.length" class="mr-auto rounded-full bg-mainColor px-2 text-xs font-bold text-secColor">
-            {{ store.allItem.length }}
+          <span v-if="store?.totalCount" class="mr-auto rounded-full bg-mainColor px-2 text-xs font-bold text-secColor">
+            {{ store.totalCount }}
           </span>
         </button>
 
