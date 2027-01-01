@@ -160,6 +160,9 @@ const schemaPrice = computed(() => {
   return Number.isFinite(numeric) ? numeric * 10 : undefined
 })
 
+// خلاصه‌ی امتیاز (از کامپوننت نظرات) برای aggregateRating در اسکیمای گوگل
+const reviewSummary = ref<any>(null)
+
 const productSchema = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -174,6 +177,9 @@ const productSchema = computed(() => ({
   },
   sku: product.value?.sku || product.value?.id ? String(product.value?.sku || product.value?.id) : undefined,
   category: product.value?.category || undefined,
+  aggregateRating: reviewSummary.value?.count > 0
+    ? { '@type': 'AggregateRating', ratingValue: reviewSummary.value.average, reviewCount: reviewSummary.value.count, bestRating: 5, worstRating: 1 }
+    : undefined,
   offers: {
     '@type': 'Offer',
     url: productUrl.value,
@@ -492,6 +498,9 @@ const links = [
       <div class="h-px flex-1 bg-gray-100"/>
     </div>
     <div class="text-sm text-gray-500 leading-loose my-5" v-html="formattedDescription"/>
+    <!-- نظرات خریداران -->
+    <ReviewsSection v-if="product?.slug" :slug="String(product.slug)" :product-name="product.name" @summary="reviewSummary = $event"/>
+
     <!-- محصولات مشابه -->
     <div v-if="randomProducts?.data?.length" class="my-14">
       <div class="flex items-center gap-3 mb-6">
