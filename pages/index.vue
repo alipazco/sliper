@@ -8,7 +8,15 @@ const { data: boxData } = await useFetch<any>(`${apiBase}/boxes`, { query: { lim
 const boxes = computed(() => boxData.value?.data?.boxes ?? [])
 
 const { occasion, now } = useOccasion()
-const isBf = computed(() => occasion.value?.theme === 'black-friday')
+// تم مناسبتی فعال: black-friday | christmas | valentine (وقتی مناسبتی نیست null)
+const occTheme = computed<string | null>(() => occasion.value?.theme ?? null)
+const THEME_CLASS: Record<string, string> = { 'black-friday': 'theme-bf', christmas: 'theme-xmas', valentine: 'theme-val' }
+const TRIO_LABEL: Record<string, string> = {
+  'black-friday': 'بلک فرایدی؛ تخفیف‌های ویژه',
+  christmas: 'کریسمس؛ هدیه‌های ویژه',
+  valentine: 'ولنتاین؛ هدیه‌های عاشقانه',
+}
+const isBf = computed(() => !!occTheme.value && occTheme.value in THEME_CLASS)
 
 const lists = computed(() => ({
   sale: featured.value?.data?.sale ?? [],
@@ -41,7 +49,7 @@ const trio = computed(() => {
   }
   return out
 })
-const trioLabel = computed(() => (isBf.value ? 'بلک فرایدی؛ تخفیف‌های ویژه' : saleFirst.value ? 'کوپنـپاز؛ تخفیف‌های امروز' : 'پرفروش‌های اسلیپر پاز'))
+const trioLabel = computed(() => (isBf.value ? TRIO_LABEL[occTheme.value as string] : saleFirst.value ? 'کوپنـپاز؛ تخفیف‌های امروز' : 'پرفروش‌های اسلیپر پاز'))
 
 const saleRow = computed(() => ({
   kicker: 'کوپنـپاز', title: 'تا ۵۰ درصد تخفیف', products: lists.value.sale, link: '/products?sort_by=sale', tone: 'sale' as const,
@@ -113,7 +121,8 @@ useHead({
   <LayoutsHeader/>
   <h1 class="sr-only">اسلیپر پاز؛ خرید آنلاین دمپایی و کفش راحتی زنانه، مردانه و بچگانه</h1>
 
-  <main class="relative pb-4 lg:pt-24" :class="{'theme-bf': isBf}">
+  <main class="relative pb-4 lg:pt-24" :class="occTheme ? THEME_CLASS[occTheme] : ''">
+    <HomeOccasionFx v-if="occTheme" :theme="occTheme"/>
 
 
 

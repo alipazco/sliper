@@ -54,20 +54,55 @@ h1, h2, h3, h4, .font-display {
     }
 }
 
-/* ============ تم مناسبتی: بلک فرایدی (روی <main class="theme-bf"> فعال می‌شود) ============ */
-.theme-bf { background: #050506; color: #f4f4f5; }
-.theme-bf .sheet { background: #0b0b0d !important; box-shadow: 0 -18px 40px -12px rgba(0, 0, 0, .7) !important; }
-.theme-bf .sheet .bg-white, .theme-bf .showcase { background: #141418 !important; }
-.theme-bf .showcase { border: 1px solid rgba(255, 255, 255, .06); backdrop-filter: none !important; }
-.theme-bf .text-secColor, .theme-bf h1, .theme-bf h2, .theme-bf h3 { color: #fff !important; }
-.theme-bf .text-gray-400, .theme-bf .text-gray-500, .theme-bf .text-secColor\/45 { color: rgba(255, 255, 255, .55) !important; }
-.theme-bf .tile, .theme-bf .trio-card { background: #16161a !important; border: 1px solid rgba(255, 255, 255, .08); box-shadow: none !important; }
-.theme-bf .tile img { mix-blend-mode: normal !important; }
-.theme-bf .tile .bg-gray-50, .theme-bf .trio-img { background: #1f1f25 !important; }
-.theme-bf .trio-card.is-active { border-color: #ffbe33; box-shadow: 0 0 0 2px #ffbe33, 0 10px 30px rgba(255, 190, 51, .25) !important; }
-.theme-bf .trio-go { background: rgba(255, 190, 51, .2) !important; color: #ffbe33 !important; }
-.theme-bf .ticker-head { background: #000 !important; border: 1px solid rgba(255, 255, 255, .12); }
-.theme-bf .ticker-bar { background: rgba(255, 255, 255, .12) !important; }
-.theme-bf .showcase-kicker, .theme-bf .see-all-link { color: #ffbe33 !important; background: rgba(255, 190, 51, .12) !important; }
-.theme-bf .filters_menu { border-color: rgba(255, 255, 255, .1) !important; }
-.theme-bf .hero-stage .slide-shade { background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.15)) !important; }
+/* ============ تم‌های مناسبتی (روی <main class="theme-bf|theme-xmas|theme-val"> فعال می‌شوند) ============
+   بلک فرایدی و کریسمس تیره‌اند و قاعده‌های مشترک دارند؛ ولنتاین روشن و رُزی است. */
+:is(.theme-bf, .theme-xmas) { background: #050506; color: #f4f4f5; }
+:is(.theme-bf, .theme-xmas) .sheet { background: #0b0b0d !important; box-shadow: 0 -18px 40px -12px rgba(0, 0, 0, .7) !important; }
+:is(.theme-bf, .theme-xmas) .sheet .bg-white, :is(.theme-bf, .theme-xmas) .showcase { background: #141418 !important; }
+:is(.theme-bf, .theme-xmas) .showcase { border: 1px solid rgba(255, 255, 255, .06); backdrop-filter: none !important; }
+:is(.theme-bf, .theme-xmas) .text-secColor, :is(.theme-bf, .theme-xmas) h1, :is(.theme-bf, .theme-xmas) h2, :is(.theme-bf, .theme-xmas) h3 { color: #fff !important; }
+:is(.theme-bf, .theme-xmas) .text-gray-400, :is(.theme-bf, .theme-xmas) .text-gray-500, :is(.theme-bf, .theme-xmas) .text-secColor\/45 { color: rgba(255, 255, 255, .55) !important; }
+:is(.theme-bf, .theme-xmas) .tile, :is(.theme-bf, .theme-xmas) .trio-card { background: #16161a !important; border: 1px solid rgba(255, 255, 255, .08); box-shadow: none !important; }
+:is(.theme-bf, .theme-xmas) .tile img { mix-blend-mode: normal !important; }
+:is(.theme-bf, .theme-xmas) .tile .bg-gray-50, :is(.theme-bf, .theme-xmas) .trio-img { background: #1f1f25 !important; }
+:is(.theme-bf, .theme-xmas) .trio-card.is-active { border-color: #ffbe33; box-shadow: 0 0 0 2px #ffbe33, 0 10px 30px rgba(255, 190, 51, .25) !important; }
+:is(.theme-bf, .theme-xmas) .trio-go { background: rgba(255, 190, 51, .2) !important; color: #ffbe33 !important; }
+:is(.theme-bf, .theme-xmas) .ticker-head { background: #000 !important; border: 1px solid rgba(255, 255, 255, .12); }
+:is(.theme-bf, .theme-xmas) .ticker-bar { background: rgba(255, 255, 255, .12) !important; }
+:is(.theme-bf, .theme-xmas) .showcase-kicker, :is(.theme-bf, .theme-xmas) .see-all-link { color: #ffbe33 !important; background: rgba(255, 190, 51, .12) !important; }
+:is(.theme-bf, .theme-xmas) .filters_menu { border-color: rgba(255, 255, 255, .1) !important; }
+:is(.theme-bf, .theme-xmas) .hero-stage .slide-shade { background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.15)) !important; }
+
+/* کریسمس: سبز کاج با طلایی برند */
+.theme-xmas { background: #07180f; }
+.theme-xmas .sheet { background: #0a2218 !important; box-shadow: 0 -18px 40px -12px rgba(0, 0, 0, .6) !important; }
+.theme-xmas .sheet .bg-white, .theme-xmas .showcase { background: #0f2d20 !important; }
+.theme-xmas .showcase { border: 1px solid rgba(255, 190, 51, .14); }
+.theme-xmas .tile, .theme-xmas .trio-card { background: #12382a !important; border: 1px solid rgba(255, 190, 51, .16); }
+.theme-xmas .tile .bg-gray-50, .theme-xmas .trio-img { background: #1a4a38 !important; }
+.theme-xmas .ticker-head { background: #04110a !important; border: 1px solid rgba(255, 190, 51, .3); }
+.theme-xmas .hero-stage .slide-shade { background: linear-gradient(to top, rgba(4, 30, 18, .88), rgba(4, 30, 18, .15)) !important; }
+
+/* ولنتاین: روشن و رُزی با رُزِ برند (#E58B9A) و شرابی */
+.theme-val { background: #fff2f5; }
+.theme-val .sheet { background: #fff8fa !important; box-shadow: 0 -18px 40px -12px rgba(229, 139, 154, .35) !important; }
+.theme-val .showcase { background: #ffe8ee !important; border: 1px solid rgba(229, 139, 154, .4); backdrop-filter: none !important; }
+.theme-val .text-secColor, .theme-val h1, .theme-val h2, .theme-val h3 { color: #5a1a2e !important; }
+.theme-val .tile, .theme-val .trio-card { background: #fff !important; border: 1px solid rgba(229, 139, 154, .4); box-shadow: 0 8px 22px -10px rgba(229, 139, 154, .55) !important; }
+.theme-val .trio-card.is-active { border-color: #E58B9A; box-shadow: 0 0 0 2px #E58B9A, 0 10px 30px rgba(229, 139, 154, .35) !important; }
+.theme-val .trio-go { background: rgba(229, 139, 154, .25) !important; color: #9b2a4a !important; }
+.theme-val .ticker-head { background: #5a1a2e !important; border: 1px solid rgba(229, 139, 154, .4); }
+.theme-val .showcase-kicker, .theme-val .see-all-link { color: #9b2a4a !important; background: rgba(229, 139, 154, .22) !important; }
+.theme-val .hero-stage .slide-shade { background: linear-gradient(to top, rgba(74, 19, 37, .82), rgba(74, 19, 37, .1)) !important; }
+
+/* داخل کارت مناسبتی متن همیشه روشن است (روی پس‌زمینه‌ی تیره‌ی کارت) */
+.theme-val .bf-card .bf-title { color: #fff !important; }
+
+/* افکت‌های تزئینی مناسبت: برف و قلب (سبک؛ فقط transform/opacity) */
+.oc-fx { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.oc-fx span { position: absolute; top: -8vh; will-change: transform; animation: oc-fall linear infinite; user-select: none; }
+.oc-fx-snow span { color: #fff; text-shadow: 0 0 6px rgba(255, 255, 255, .7); }
+.oc-fx-hearts span { color: #E58B9A; top: auto; bottom: -8vh; animation-name: oc-rise; text-shadow: 0 0 8px rgba(229, 139, 154, .5); }
+@keyframes oc-fall { to { transform: translate3d(var(--dx, 30px), 112vh, 0) rotate(360deg); } }
+@keyframes oc-rise { 0% { opacity: 0; } 15% { opacity: .85; } to { opacity: 0; transform: translate3d(var(--dx, 30px), -112vh, 0) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .oc-fx { display: none; } }
