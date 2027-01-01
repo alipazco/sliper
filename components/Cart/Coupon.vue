@@ -4,6 +4,19 @@ const coponCode = ref('');
 const loading = ref(false);
 const errorMSG = ref([]);
 const props = defineProps(['coupon']);
+
+// کدهای باشگاه مشتریان کاربر؛ با یک لمس اعمال می‌شن
+const clubCoupons = ref([]);
+onMounted(async () => {
+  try {
+    const club = await $fetch('/api/profile/club');
+    clubCoupons.value = club?.coupons || [];
+  } catch (e) { /* کاربر لاگین نیست یا باشگاه در دسترس نیست */ }
+});
+function useClubCode(c) {
+  coponCode.value = c.code;
+  checkCoupon();
+}
 async function checkCoupon() {
 
   if (coponCode.value === "" || coponCode.value === null) {
@@ -40,6 +53,12 @@ async function checkCoupon() {
     <u-button loading v-else class="mr-1 " color="pink" >
     بررسی کنم
   </u-button>
+  </div>
+  <div v-if="clubCoupons.length && coupon.code !== clubCoupons[0].code" class="mb-2 flex flex-wrap gap-1">
+    <button v-for="c in clubCoupons" :key="c.code" type="button" @click="useClubCode(c)"
+            class="text-[11px] rounded-full border border-dashed border-cosColor bg-cosColor/10 text-secColor px-3 py-1">
+      🎁 کد باشگاه شما: <b style="direction:ltr;display:inline-block">{{ c.code }}</b> ({{ c.percentage }}٪)
+    </button>
   </div>
 </template>
 

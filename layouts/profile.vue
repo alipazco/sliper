@@ -40,6 +40,11 @@ async function logout() {
             <p>سفارشات</p></NuxtLink>
         </li>
         <li class="list-group-item">
+          <NuxtLink to="/profile/club" :class="{'text-cosColor': route.path==='/profile/club'}">
+            <UIcon name="material-symbols:workspace-premium-rounded" class="w-5 h-5 lg:hidden"/>
+            <p>باشگاه مشتریان</p></NuxtLink>
+        </li>
+        <li class="list-group-item">
           <nuxt-link to="/profile/transactions" :class="{'text-cosColor': route.path==='/profile/transactions'}">
             <UIcon name="bitcoin-icons:transactions-filled" class="w-5 h-5 lg:hidden"/>
             <p>تراکنش ها</p>

@@ -7,6 +7,12 @@ const cart = useModalStore()
 const state = ref('loading') // loading | success | failed
 const message = ref('')
 const refNumber = ref(null)
+const nextCoupon = ref(null)
+const toast = useToast()
+const fmt = (n) => Number(n || 0).toLocaleString('fa-IR')
+async function copyCode() {
+  try { await navigator.clipboard.writeText(nextCoupon.value.code); toast.add({ title: 'کد کپی شد ✨' }) } catch {}
+}
 
 onMounted(async () => {
   const { trackId, success, status } = route.query
@@ -30,6 +36,7 @@ onMounted(async () => {
     if (data?.status) {
       state.value = 'success'
       refNumber.value = data.refNumber
+      nextCoupon.value = data.next_coupon || null
       cart.clear()
       await cart.fetchFromServer()
     } else {
@@ -59,6 +66,12 @@ onMounted(async () => {
         </div>
         <h2 class="text-lg font-bold text-secColor">پرداخت با موفقیت انجام شد 🎉</h2>
         <p v-if="refNumber" class="text-xs text-gray-400">کد پیگیری: {{ refNumber }}</p>
+        <div v-if="nextCoupon" class="w-full rounded-2xl border-2 border-dashed border-cosColor bg-cosColor/5 p-4 text-right">
+          <p class="text-sm font-bold text-secColor">🎁 هدیه باشگاه مشتریان برای خرید بعدی</p>
+          <p class="text-xs text-gray-500 mt-1">{{ fmt(nextCoupon.percentage) }}٪ تخفیف شخصی شما · سطح {{ nextCoupon.tier }} · ۳۰ روز اعتبار</p>
+          <button @click="copyCode" class="mt-3 w-full font-mono font-bold tracking-widest text-lg bg-mainColor rounded-xl py-2 text-secColor" style="direction:ltr">{{ nextCoupon.code }}</button>
+          <NuxtLink to="/profile/club" class="block text-center text-xs text-gray-400 hover:text-mainColor mt-2">مشاهده باشگاه مشتریان</NuxtLink>
+        </div>
         <NuxtLink to="/profile/order" class="mt-2 px-6 py-2.5 bg-secColor text-white rounded-xl text-sm font-bold hover:opacity-90 transition">
           مشاهده سفارش‌ها
         </NuxtLink>
